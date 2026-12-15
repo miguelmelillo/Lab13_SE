@@ -50,4 +50,24 @@ class Model:
         :return: una tupla (cammino, costo), dove cammino è una lista di Gene.
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
-        #  d
+        self.cammino_massimo = []
+        self.costo_massimo = 0
+
+        def ricorsione(nodo, parziale, cammino, costo):
+            if costo > self.costo_massimo:
+                self.costo_massimo = costo
+                self.cammino_massimo = cammino
+
+            for vicino in self._grafo.neighbors(nodo):
+                if vicino not in parziale:
+                    if self._grafo[nodo][vicino]["correlazione"] > soglia:
+                        parziale.add(vicino)
+                        cammino.append(vicino)
+                        self.costo_massimo += self._grafo[nodo][vicino]["correlazione"]
+                        ricorsione(vicino, parziale, cammino)
+                        cammino.pop()
+                        parziale.remove(vicino)
+
+        ricorsione(gene_sorgente, {gene_sorgente}, [])
+
+        return self.cammino_massimo, self.costo_massimo
