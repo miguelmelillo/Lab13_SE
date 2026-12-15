@@ -50,4 +50,4 @@ class Model:
         :return: una tupla (cammino, costo), dove cammino è una lista di Gene.
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
-        # TODO
+        #  d
